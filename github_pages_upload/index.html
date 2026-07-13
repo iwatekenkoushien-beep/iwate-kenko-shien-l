@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>いわて健康支援戦略事務所｜現場常駐型 実行支援コンサルティング</title>
+<meta name="description" content="介護施設の現場に2〜3ヶ月常駐し、スタッフと共に働きながら課題を発見。健康経営と人材課題の両輪を、実行まで伴走して解決する。">
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+
+  :root{
+    /* ink: 濃緑がかった墨色。経営データ・見出しの権威を担う */
+    --ink:#1B231D;
+    --ink-soft:#3C463E;
+    /* paper: 緑灰の紙色。クリニカルな白でも、クリーム紙でもない */
+    --paper:#EAEBE1;
+    --paper-raised:#F5F5EE;
+    --paper-line: rgba(27,35,29,.12);
+    /* green: 薬局・救護の「緑十字」に由来する主役色 */
+    --green:#2F6B4F;
+    --green-deep:#204A37;
+    --green-soft: rgba(47,107,79,.12);
+    /* amber: 現場の安全表示（黄黒トラ柄）に由来するアクセント */
+    --amber:#B9812E;
+    --amber-deep:#8F6320;
+    --red-note:#9B4A3C;
+
+    --font-display:"Hiragino Mincho ProN","YuMincho","Yu Mincho",serif;
+    --font-body:"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+
+    --max:1120px;
+  }
+
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#E9EAE2;
+      --ink-soft:#B9BFB4;
+      --paper:#141A15;
+      --paper-raised:#1B2219;
+      --paper-line: rgba(233,234,226,.14);
+      --green:#6FBE95;
+      --green-deep:#3E8362;
+      --green-soft: rgba(111,190,149,.12);
+      --amber:#E3AE5C;
+      --amber-deep:#C88F3E;
+      --red-note:#D28A79;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#E9EAE2; --ink-soft:#B9BFB4; --paper:#141A15; --paper-raised:#1B2219;
+    --paper-line: rgba(233,234,226,.14); --green:#6FBE95; --green-deep:#3E8362;
+    --green-soft: rgba(111,190,149,.12); --amber:#E3AE5C; --amber-deep:#C88F3E; --red-note:#D28A79;
+  }
+  :root[data-theme="light"]{
+    --ink:#1B231D; --ink-soft:#3C463E; --paper:#EAEBE1; --paper-raised:#F5F5EE;
+    --paper-line: rgba(27,35,29,.12); --green:#2F6B4F; --green-deep:#204A37;
+    --green-soft: rgba(47,107,79,.12); --amber:#B9812E; --amber-deep:#8F6320; --red-note:#9B4A3C;
+  }
+
+  body{
+    font-family:var(--font-body);
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--green); color:var(--paper-raised); }
+
+  a{ color:inherit; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; }
+
+  .wrap{ max-width:var(--max); margin:0 auto; padding:0 6vw; }
+  section{ padding:clamp(3.5rem,8vw,7rem) 0; }
+
+  .eyebrow{
+    font-family:var(--font-body); font-size:.78rem; font-weight:700; letter-spacing:.22em;
+    text-transform:uppercase; color:var(--green); margin-bottom:1rem; display:flex; align-items:center; gap:.6em;
+  }
+  .eyebrow::before{ content:""; width:22px; height:1px; background:var(--green); display:inline-block; }
+
+  h1,h2,h3{ font-family:var(--font-display); text-wrap:balance; color:var(--ink); font-weight:700; }
+  h2{ font-size:clamp(1.5rem,3.2vw,2.15rem); line-height:1.5; margin-bottom:1.1rem; }
+  p{ color:var(--ink-soft); }
+  .lede{ font-size:1.02rem; max-width:640px; line-height:1.95; }
+
+  /* ── nav ── */
+  nav{
+    position:sticky; top:0; z-index:50; background:var(--paper); border-bottom:1px solid var(--paper-line);
+    display:flex; align-items:center; justify-content:space-between; padding:1.1rem 6vw;
+  }
+  .brand{ font-family:var(--font-display); font-weight:700; font-size:1.02rem; letter-spacing:.03em; }
+  .brand small{ display:block; font-family:var(--font-body); font-weight:500; font-size:.66rem; letter-spacing:.14em; color:var(--ink-soft); margin-top:.15rem; }
+
+  /* ── hero ── */
+  #hero{ padding-top:clamp(3rem,9vw,6rem); }
+  .hero-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:3rem; align-items:end; }
+  .hero-catch{ font-size:clamp(1.9rem,4.4vw,3.1rem); line-height:1.55; margin-bottom:1.6rem; }
+  .hero-catch .accent{ color:var(--green); }
+  .hero-actions{ display:flex; gap:1rem; flex-wrap:wrap; margin-top:2rem; }
+  .btn{ font-size:.92rem; font-weight:700; padding:.85em 1.9em; border-radius:2px; text-decoration:none; display:inline-block; border:1px solid transparent; }
+  .btn-primary{ background:var(--green); color:var(--paper-raised); }
+  .btn-ghost{ border-color:var(--ink); color:var(--ink); }
+
+  .field-card{
+    background:var(--paper-raised); border:1px solid var(--paper-line); padding:1.6rem 1.7rem; border-radius:3px;
+    box-shadow:0 1px 0 var(--paper-line);
+  }
+  .field-card .stamp{ font-size:.72rem; font-weight:700; letter-spacing:.14em; color:var(--amber-deep); text-transform:uppercase; margin-bottom:.7rem; }
+  .field-card p{ font-size:.92rem; }
+
+  hr.rule{ border:none; border-top:1px solid var(--paper-line); margin:0; }
+
+  /* ── 二声（現場×経営）── */
+  #voices .voice-grid{ display:grid; grid-template-columns:1fr 1fr; gap:2px; background:var(--paper-line); border:1px solid var(--paper-line); }
+  .voice-col{ background:var(--paper); padding:2rem; }
+  .voice-col h3{ font-size:1rem; margin-bottom:1.4rem; display:flex; align-items:center; gap:.6em; }
+  .voice-col.floor h3{ color:var(--red-note); }
+  .voice-col.exec h3{ color:var(--green); }
+  .voice-col h3::before{ content:""; width:8px; height:8px; border-radius:50%; background:currentColor; display:inline-block; }
+  .quote{ font-size:.94rem; color:var(--ink); padding:.9rem 0; border-top:1px solid var(--paper-line); }
+  .quote:first-of-type{ border-top:none; padding-top:0; }
+  .quote span{ display:block; font-size:.72rem; color:var(--ink-soft); margin-top:.4rem; letter-spacing:.03em; }
+  .synth{ margin-top:2rem; padding:1.3rem 1.5rem; background:var(--green-soft); border-left:3px solid var(--green); font-size:.92rem; color:var(--ink); }
+
+  /* ── 二本柱 ── */
+  #pillars .pillar-grid{ display:grid; grid-template-columns:1fr 1fr; gap:2.5rem; }
+  .pillar{ padding-top:1.6rem; border-top:2px solid var(--ink); }
+  .pillar .num{ font-family:var(--font-display); font-size:.85rem; color:var(--ink-soft); letter-spacing:.1em; }
+  .pillar h3{ font-size:1.35rem; margin:.5rem 0 1rem; }
+  .pillar ul{ list-style:none; display:flex; flex-direction:column; gap:.55rem; margin-top:1.2rem; }
+  .pillar li{ font-size:.9rem; color:var(--ink-soft); padding-left:1.1em; position:relative; }
+  .pillar li::before{ content:"—"; position:absolute; left:0; color:var(--green); }
+
+  /* ── 健康経営タイムライン（実際の時系列なので番号を使う） ── */
+  #timeline{ background:var(--paper-raised); border-top:1px solid var(--paper-line); border-bottom:1px solid var(--paper-line); }
+  .tl{ display:flex; flex-direction:column; }
+  .tl-row{ display:grid; grid-template-columns:64px 1fr; gap:1.4rem; padding:1.1rem 0; }
+  .tl-row + .tl-row{ border-top:1px solid var(--paper-line); }
+  .tl-idx{ font-family:var(--font-display); font-size:1.3rem; color:var(--green); font-variant-numeric:tabular-nums; }
+  .tl-body h4{ font-family:var(--font-body); font-weight:700; font-size:.98rem; margin-bottom:.25rem; }
+  .tl-body p{ font-size:.86rem; }
+  .tl-when{ font-size:.72rem; color:var(--amber-deep); font-weight:700; letter-spacing:.06em; margin-top:.35rem; font-variant-numeric:tabular-nums; }
+
+  /* ── 人材課題：タグの棚 ── */
+  #people .shelf{ display:flex; flex-wrap:wrap; gap:.6rem; margin-top:1.6rem; }
+  .tag{ font-size:.85rem; padding:.55em 1.05em; border:1px solid var(--paper-line); border-radius:2px; color:var(--ink-soft); background:var(--paper-raised); }
+
+  /* ── TOLIC連携 ── */
+  #tolic .card{ display:grid; grid-template-columns:auto 1fr; gap:1.6rem; align-items:start; background:var(--paper-raised); border:1px solid var(--paper-line); padding:2rem; }
+  .drop{ font-family:var(--font-display); font-size:2.6rem; color:var(--amber); line-height:1; }
+
+  footer{ border-top:1px solid var(--paper-line); padding:2.4rem 0 3rem; }
+  footer .wrap{ display:flex; justify-content:space-between; flex-wrap:wrap; gap:1rem; font-size:.78rem; color:var(--ink-soft); }
+
+  @media (max-width:820px){
+    .hero-grid{ grid-template-columns:1fr; }
+    #voices .voice-grid{ grid-template-columns:1fr; }
+    #pillars .pillar-grid{ grid-template-columns:1fr; }
+    #tolic .card{ grid-template-columns:1fr; }
+  }
+
+  @media (prefers-reduced-motion:no-preference){
+    .reveal{ animation:rise .6s ease both; }
+    @keyframes rise{ from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;} }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">いわて健康支援戦略事務所<small>現場常駐型 実行支援コンサルティング</small></div>
+</nav>
+
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Field-First Consulting</p>
+      <h1 class="hero-catch">現場に立ち、汗を流す。<br>スタッフと共に、<br><span class="accent">現場から、変えていく。</span></h1>
+      <p class="lede">看護師資格と健康経営エキスパートアドバイザーの資格を持つ私が、介護施設の現場に2〜3ヶ月常駐。スタッフと同じ現場で働きながら聞いた声と、経営層に見えている数字を重ね合わせ、健康経営と人材課題の両輪を、実行が終わるまで伴走します。</p>
+      <div class="hero-actions">
+        <a class="btn btn-ghost" href="#pillars">支援内容を見る</a>
+      </div>
+    </div>
+    <div class="field-card reveal">
+      <div class="stamp">現場ノートより</div>
+      <p>「入ってもすぐに辞めてしまう」</p>
+      <hr class="rule" style="margin:1.1rem 0;">
+      <p>「辞めた理由が分からない」</p>
+    </div>
+  </div>
+</section>
+
+<section id="voices">
+  <div class="wrap">
+    <p class="eyebrow">Two Voices</p>
+    <h2>現場の声と、経営の数字は、<br>いつも少しずれている。</h2>
+    <p class="lede">だからこそ、両方に自分の足で会いに行く。常駐中に集めた現場の一次情報と、経営層が抱える課題認識を重ね合わせ、取り組むべき重点テーマを絞り込みます。</p>
+  </div>
+  <div class="wrap" style="margin-top:2.5rem;">
+    <div class="voice-grid">
+      <div class="voice-col floor">
+        <h3>現場スタッフの声</h3>
+        <div class="quote">「人がいなくて、利用者の介助が遅れる」<span>常駐2週目のヒアリングより</span></div>
+        <div class="quote">「夜勤の回数が多い」<span>常駐4週目のヒアリングより</span></div>
+        <div class="quote">「休み希望を取りにくい」<span>常駐6週目のヒアリングより</span></div>
+      </div>
+      <div class="voice-col exec">
+        <h3>経営層の声</h3>
+        <div class="quote">「求人を出しても応募が来ない」<span>経営ヒアリングより</span></div>
+        <div class="quote">「派遣や紹介会社を通すとコストが高い」<span>経営ヒアリングより</span></div>
+        <div class="quote">「健康経営は興味あるけど、始め方が分からない」<span>経営ヒアリングより</span></div>
+      </div>
+    </div>
+    <div class="synth">この2つの声を重ねると、多くの場合「健康経営」と「人材の定着・採用」という2つの重点課題に集約されます。ここから、解決策の提示と実行支援が始まります。</div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="wrap">
+    <p class="eyebrow">Two Tracks</p>
+    <h2>2つの課題を、実行まで。</h2>
+    <div class="pillar-grid" style="margin-top:2.5rem;">
+      <div class="pillar">
+        <div class="num">TRACK 01</div>
+        <h3>健康経営トラック</h3>
+        <p class="lede" style="font-size:.92rem;">健康経営宣言から優良法人認定まで、実務を代行するのではなく、社内に定着させる形で伴走します。</p>
+        <ul>
+          <li>健康づくり担当者の設置</li>
+          <li>健康経営目標の設定と従業員への提示</li>
+          <li>ストレスチェック・集団分析</li>
+          <li>1on1面談・メンタルヘルス対応</li>
+          <li>労働衛生業務・安全衛生委員会</li>
+          <li>健康経営優良法人 申請書類作成</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <div class="num">TRACK 02</div>
+        <h3>人材課題トラック</h3>
+        <p class="lede" style="font-size:.92rem;">定着率・求人の課題を数字で明確化し、現場で回る仕組みに落とし込みます。</p>
+        <ul>
+          <li>離職分析・夜勤負担分析</li>
+          <li>評価制度設計（介護ラダー作成）</li>
+          <li>業務マニュアル整備・教育体制構築</li>
+          <li>稼働率改善・介護報酬加算取得</li>
+          <li>採用改善（SNS採用・面接プロセス）</li>
+          <li>キャリアアップ設計</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="wrap">
+    <p class="eyebrow">Track 01 — Schedule</p>
+    <h2>健康経営優良法人認定までの流れ</h2>
+    <div class="tl" style="margin-top:2rem;">
+      <div class="tl-row">
+        <div class="tl-idx">01</div>
+        <div class="tl-body">
+          <h4>課題決定・解決策の提示</h4>
+          <p>現場・経営ヒアリングをもとに重点課題を確定し、具体策を提示します。</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-idx">02</div>
+        <div class="tl-body">
+          <h4>健康経営宣言・体制構築</h4>
+          <p>健康づくり担当者の設置、健康経営目標の設定、従業員への提示までを支援します。</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-idx">03</div>
+        <div class="tl-body">
+          <h4>チェックリストに沿った実務</h4>
+          <p>ストレスチェック、1on1面談、労働衛生業務、メンタルヘルス対応を現場で回します。</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-idx">04</div>
+        <div class="tl-body">
+          <h4>申請書類の作成・提出</h4>
+          <p class="tl-when">8月〜10月</p>
+        </div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-idx">05</div>
+        <div class="tl-body">
+          <h4>健康経営優良法人 認定</h4>
+          <p class="tl-when">翌年3月</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tolic">
+  <div class="wrap">
+    <p class="eyebrow">Cross Support</p>
+    <h2>検査というきっかけも、用意しています。</h2>
+    <div class="card" style="margin-top:2rem;">
+      <div class="drop">TOLIC</div>
+      <div>
+        <p class="lede" style="font-size:.94rem;">だ液でできるがんリスク検査「グライコチェッカー（TOLIC製品）」を、健康診断のオプションとして提案できます。検査を受ける小さな一歩が、受診のきっかけになり、早期発見によって現場を離れるリスクを下げます。健康経営の取り組みの中に、具体的な一手として組み込みます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>いわて健康支援戦略事務所</span>
+    <span>看護師の専門性で、医療・介護の現場に新しい価値を。</span>
+  </div>
+</footer>
+
+</body>
+</html>
